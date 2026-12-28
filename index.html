@@ -74,7 +74,7 @@ footer{padding:40px 0 70px;color:var(--mut);font-size:13px}
 </div>
 </div></header>
 <nav><div class="wrap">
-<a href="#tutor">AI Tutor RAG</a><a href="#capital">Capital</a><a href="#jobfit">JobFit</a><a href="#featurelab">FeatureLab</a><a href="#snp">SNP</a><a href="#more">그 밖의 활동</a><a href="#etc">수상과 학력</a>
+<a href="#tutor">AI Tutor RAG</a><a href="#capital">Capital</a><a href="#jobfit">JobFit</a><a href="#featurelab">FeatureLab</a><a href="#snp">SNP</a><a href="#nai">원자력 AI</a><a href="#more">그 밖의 활동</a><a href="#etc">수상과 학력</a>
 </div></nav>
 
 <main class="wrap">
@@ -205,12 +205,34 @@ footer{padding:40px 0 70px;color:var(--mut);font-size:13px}
 </div>
 </section>
 
+<section id="nai">
+<div class="proj">
+<h3>원자력 발전소 상태 진단 AI: 대회 장려상에서 서비스화 설계까지</h3>
+<div class="meta">2026.02 장려상 (한국원자력협력재단, 4인 팀) → 2026.08 ~ 09 서비스화 확장 (개인) | PCA, LSTM, FastAPI, React, PostgreSQL, Prometheus, Grafana</div>
+<div class="big">
+<div><b>4개 모델 비교</b><span>RNN, GRU, CNN-LSTM, LSTM</span></div>
+<div><b>F1 95.75</b><span>선정한 LSTM (응답 지연 1.34초)</span></div>
+<div><b>5가지 안전장치</b><span>대회 이후 직접 설계</span></div>
+</div>
+<h4>대회</h4>
+<p class="t">원자력 발전소의 상태(정상과 사고 유형 등 9종)를 진단하는 모델을 만드는 대회에서 원자력 전공 팀원과 협업하며 모델링을 이끌었습니다. RNN, GRU, CNN-LSTM, LSTM 네 모델을 Macro F1, 정확도, 응답 지연으로 비교해 LSTM을 선정했고, 장려상을 받았습니다.</p>
+<h4>대회 이후: 운영할 수 있는 형태로 확장</h4>
+<p class="t">상을 받은 뒤 모델을 실제 서비스로 운영한다면 무엇이 필요한지를 따로 설계해 데모로 구현했습니다. 정확한 모델만으로는 안전하게 쓸 수 없다고 보았기 때문입니다.</p>
+<ul>
+<li><b>Guardrail:</b> 모델 출력이 기준을 벗어나면 막거나 보류</li>
+<li><b>사람 확인(HITL):</b> 위험한 판단은 사람이 확인해야 확정</li>
+<li><b>장애 격리, 감사 로그:</b> 한 구성요소의 장애가 전체로 번지지 않게 하고, 판단 기록을 남김</li>
+<li><b>drift 감시:</b> 입력 데이터가 학습 때와 달라지는지 관찰 (Prometheus, Grafana)</li>
+</ul>
+<p class="t" style="font-size:12.5px;color:#64748b">서비스화 확장은 AI 코딩 도구로 구현한 데모이며, 실제 원전 시스템에 적용한 것은 아닙니다.</p>
+</div>
+</section>
+
 <section id="more">
 <h2>그 밖의 활동</h2>
 <p class="sub"></p>
 <div class="card"><ul>
 <li><b>RoboRacer SW 해커톤 2026</b> (2026.11, 3일): ROS 2와 LiDAR로 안전 제동(AEB)과 갭 팔로우 주행 알고리즘을 구현했습니다. 가설, 실험, 판정을 기록하며 개선해 공식 채점 14/14를 통과했습니다. 처음 12/14에서 충돌 원인을 찾아 수정해 만점을 만들었습니다.</li>
-<li><b>원자력 발전소 진단 모델의 서비스화 확장</b> (2026.08 ~ 09, 개인): 대회에서 선정한 LSTM 모델에 Guardrail, 사람 확인(HITL), 장애 격리, 감사 로그, drift 감시를 설계해 데모로 구현했습니다.</li>
 <li><b>데이터 분석 업무 (KAMP)</b>: Ablation, 데이터 계보, 데이터 누수 분석을 수행했습니다. 외국인 동료와 멘토와 함께 모든 회의와 메신저를 영어로 진행했습니다. 씽크포비엘에는 외국인 동료가 많아 평소에도 영어로 협업합니다.</li>
 <li><b>개인 서버 운영</b> (2026.05 ~): 여러 서비스를 Docker로 상시 배포하고 Cloudflare Tunnel로 공개합니다. FeatureLab 데모도 이 서버에서 돌아갑니다.</li>
 </ul></div>
