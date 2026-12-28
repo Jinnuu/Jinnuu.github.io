@@ -68,8 +68,8 @@ footer{padding:40px 0 70px;color:var(--mut);font-size:13px}
 </div>
 <div class="hero-nums">
 <div><b>535,403</b><span>Capital에서 색인한 공시 청크</span></div>
-<div><b>4.58 -&gt; 1초 안팎</b><span>AI 튜터 첫 문장 응답 시간</span></div>
-<div><b>51 -&gt; 67 / 70</b><span>RAG 개선 후 통과 문항</span></div>
+<div><b>4.58 → 1초 안팎</b><span>AI 튜터 첫 문장 응답 시간</span></div>
+<div><b>51 → 67 / 70</b><span>RAG 개선 후 통과 문항</span></div>
 <div><b>-62.8%</b><span>SNP 조식 식수 오차</span></div>
 </div>
 </div></header>
@@ -83,9 +83,9 @@ footer{padding:40px 0 70px;color:var(--mut);font-size:13px}
 <h3>AI Tutor RAG: 응답 품질과 속도 개선</h3>
 <div class="meta">씽크포비엘 | 2026.08 ~ 재직 중 | LLM Autojudge, Gemini, 하이브리드 검색 (AI 코딩 도구와 함께 구현)</div>
 <div class="big">
-<div><b>51 -&gt; 67 / 70</b><span>같은 70문항 통과 (72.86% -&gt; 95.71%)</span></div>
-<div><b>80 -&gt; 96점</b><span>같은 100문항, 14개 버전 비교</span></div>
-<div><b>4.58 -&gt; 1초 안팎</b><span>음성 튜터 첫 문장 응답</span></div>
+<div><b>51 → 67 / 70</b><span>같은 70문항 통과 (72.86% → 95.71%)</span></div>
+<div><b>80 → 96점</b><span>같은 100문항, 14개 버전 비교</span></div>
+<div><b>4.58 → 1초 안팎</b><span>음성 튜터 첫 문장 응답</span></div>
 </div>
 <h4>문제</h4>
 <p class="t">음성 AI 튜터에서 질문한 뒤 첫 문장이 나오기까지 평균 4.58초(P95 7.28초)였고, 목표는 평균 1초였습니다. 답변 품질을 지키면서 속도를 줄여야 했습니다.</p>
@@ -115,16 +115,16 @@ footer{padding:40px 0 70px;color:var(--mut);font-size:13px}
 <h4>하는 일</h4>
 <p class="t">국내외 공시와 뉴스를 분석하고 한국투자증권 모의계좌로 주문, 체결 확인, 판단 복기까지 이어 줍니다. 실주문은 연결하지 않았고 모의계좌에서만 확인했습니다.</p>
 <h4>공시 RAG 파이프라인</h4>
-<div class="flow"><div class="step">OpenDART 수집</div><span class="arr">-&gt;</span><div class="step">원문 ZIP 파싱·청킹</div><span class="arr">-&gt;</span><div class="step">임베딩(bge-m3)</div><span class="arr">-&gt;</span><div class="step">Chroma 색인</div><span class="arr">-&gt;</span><div class="step hi">검증 통과 시 활성 교체</div><span class="arr">-&gt;</span><div class="step">답변 생성</div></div>
+<div class="flow"><div class="step">OpenDART 수집</div><span class="arr">→</span><div class="step">원문 ZIP 파싱·청킹</div><span class="arr">→</span><div class="step">임베딩(bge-m3)</div><span class="arr">→</span><div class="step">Chroma 색인</div><span class="arr">→</span><div class="step hi">검증 통과 시 활성 교체</div><span class="arr">→</span><div class="step">답변 생성</div></div>
 <p class="t">새 인덱스는 검증을 통과해야만 서비스에 교체되고, 실패하면 이전 인덱스를 유지합니다. 답변의 출처 <code>[회사, 기준일, p.N]</code>는 서버가 조립하고, 답에 나온 숫자는 코드로 원문과 대조합니다.</p>
 <h4>모의주문 흐름</h4>
-<div class="flow"><div class="step">공시·뉴스 분석</div><span class="arr">-&gt;</span><div class="step">역할별 브리핑</div><span class="arr">-&gt;</span><div class="step hi">주문 승인(60초~2분)</div><span class="arr">-&gt;</span><div class="step">한투 모의주문</div><span class="arr">-&gt;</span><div class="step">체결 확인</div><span class="arr">-&gt;</span><div class="step">판단 복기</div></div>
+<div class="flow"><div class="step">공시·뉴스 분석</div><span class="arr">→</span><div class="step">역할별 브리핑</div><span class="arr">→</span><div class="step hi">주문 승인(60초~2분)</div><span class="arr">→</span><div class="step">한투 모의주문</div><span class="arr">→</span><div class="step">체결 확인</div><span class="arr">→</span><div class="step">판단 복기</div></div>
 <p class="t">주문은 승인 번호를 먼저 발급하고 본인이 시간 안에 확인해야 제출됩니다. 판단은 다음 거래, 대기, 현금 중 하나와 이유를 남기고 기준 가격 위·아래 대안과 이후 결과를 비교합니다.</p>
 <h4>만들면서 찾아 고친 문제</h4>
 <table>
 <tr><th>찾은 문제</th><th>조치</th><th>결과</th></tr>
 <tr><td>깨진 XML 때문에 IV~XII장이 에러 없이 사라짐</td><td>파싱 전 보정, 원문 90% 미만 추출 시 실패 처리</td><td>본문 누락을 실패로 감지</td></tr>
-<tr><td>표로 감싼 서술문이 청크를 33배 부풀림</td><td>레이아웃 표 판별</td><td>100자 미만 청크 19.9% -&gt; 8.7%</td></tr>
+<tr><td>표로 감싼 서술문이 청크를 33배 부풀림</td><td>레이아웃 표 판별</td><td>100자 미만 청크 19.9% → 8.7%</td></tr>
 <tr><td>연결/별도 재무표를 구분하지 못함</td><td>표에 소제목·기간 행, (별도) 표시</td><td>해당 문항 정답, 근거 검색 적중 개선</td></tr>
 <tr><td>동시 요청에서 하루 호출 상한이 무력화</td><td>상한 미만일 때만 증가하는 원자적 갱신</td><td>상한 이내로 제한</td></tr>
 </table>
@@ -140,7 +140,7 @@ footer{padding:40px 0 70px;color:var(--mut);font-size:13px}
 <h4>하는 일</h4>
 <p class="t">지원 직무, 채용공고, 자소서 초안, 기술 스택을 입력받아 직무 요구와 보유 역량의 차이를 분석하고 부족한 역량을 채울 프로젝트 로드맵을 제안합니다.</p>
 <h4>LangGraph StateGraph 워크플로우 (9단계)</h4>
-<div class="flow"><div class="step">입력 검증</div><span class="arr">-&gt;</span><div class="step">공고 분석</div><span class="arr">-&gt;</span><div class="step">프로필 분석</div><span class="arr">-&gt;</span><div class="step">스킬 문서 검색</div><span class="arr">-&gt;</span><div class="step hi">Fit-Gap 분석</div><span class="arr">-&gt;</span><div class="step">프로젝트 템플릿 검색</div><span class="arr">-&gt;</span><div class="step">로드맵 생성</div><span class="arr">-&gt;</span><div class="step">위험 점검</div><span class="arr">-&gt;</span><div class="step">최종 정리</div></div>
+<div class="flow"><div class="step">입력 검증</div><span class="arr">→</span><div class="step">공고 분석</div><span class="arr">→</span><div class="step">프로필 분석</div><span class="arr">→</span><div class="step">스킬 문서 검색</div><span class="arr">→</span><div class="step hi">Fit-Gap 분석</div><span class="arr">→</span><div class="step">프로젝트 템플릿 검색</div><span class="arr">→</span><div class="step">로드맵 생성</div><span class="arr">→</span><div class="step">위험 점검</div><span class="arr">→</span><div class="step">최종 정리</div></div>
 <h4>설계</h4>
 <ul>
 <li>분석을 한 번의 프롬프트로 처리하지 않고 단계별 노드로 나눠, 각 단계의 결과를 상태로 이어받습니다. 로드맵을 만든 뒤에는 위험 점검 단계를 한 번 더 거칩니다.</li>
@@ -186,9 +186,9 @@ footer{padding:40px 0 70px;color:var(--mut);font-size:13px}
 <h3>SNP: 급식 운영 서비스의 식수 예측과 발주</h3>
 <div class="meta">2026.03 ~ 2026.11 | 졸업작품, 3인 | Django, MariaDB, scikit-learn, XGBoost, LightGBM, CatBoost | 123커밋 중 84커밋 작성</div>
 <div class="big">
-<div><b>17.63 -&gt; 6.56</b><span>조식 오차 (62.8% 감소)</span></div>
-<div><b>19.35 -&gt; 12.38</b><span>중식 오차 (36.0% 감소)</span></div>
-<div><b>18.25 -&gt; 10.38</b><span>석식 오차 (43.1% 감소)</span></div>
+<div><b>17.63 → 6.56</b><span>조식 오차 (62.8% 감소)</span></div>
+<div><b>19.35 → 12.38</b><span>중식 오차 (36.0% 감소)</span></div>
+<div><b>18.25 → 10.38</b><span>석식 오차 (43.1% 감소)</span></div>
 </div>
 <h4>문제</h4>
 <p class="t">급식 현장에서 영양사가 식수를 예측하고 발주합니다. AI로 이 예측을 대체할 수 있는지부터 확인했습니다. 영양사에게 직접 요구사항을 듣고 식수 예측 연구와 발주 모듈을 맡았고, 2026.09부터 AI 모듈 개발과 실험을 진행했습니다.</p>
@@ -209,11 +209,10 @@ footer{padding:40px 0 70px;color:var(--mut);font-size:13px}
 <h2>그 밖의 활동</h2>
 <p class="sub"></p>
 <div class="card"><ul>
-<li><b>RoboRacer SW 해커톤 2026</b> (2026.11, 3일): ROS 2와 LiDAR로 안전 제동(AEB)과 갭 팔로우 주행 알고리즘을 구현했습니다. 가설, 실험, 판정을 기록하며 개선해 Lab 04 공식 채점 14/14를 통과했고(처음 12/14에서 충돌 원인을 찾아 수정), Lab 02는 로컬 채점 11/11입니다.</li>
+<li><b>RoboRacer SW 해커톤 2026</b> (2026.11, 3일): ROS 2와 LiDAR로 안전 제동(AEB)과 갭 팔로우 주행 알고리즘을 구현했습니다. 가설, 실험, 판정을 기록하며 개선해 공식 채점 14/14를 통과했습니다. 처음 12/14에서 충돌 원인을 찾아 수정해 만점을 만들었습니다.</li>
 <li><b>원자력 발전소 진단 모델의 서비스화 확장</b> (2026.08 ~ 09, 개인): 대회에서 선정한 LSTM 모델에 Guardrail, 사람 확인(HITL), 장애 격리, 감사 로그, drift 감시를 설계해 데모로 구현했습니다.</li>
-<li><b>데이터 분석 업무 (KAMP)</b>: Ablation, 데이터 계보, 데이터 누수 분석을 수행했습니다. 외국인 동료, 멘토와 함께 모든 회의와 메신저를 영어로 진행했습니다.</li>
+<li><b>데이터 분석 업무 (KAMP)</b>: Ablation, 데이터 계보, 데이터 누수 분석을 수행했습니다. 외국인 동료와 멘토와 함께 모든 회의와 메신저를 영어로 진행했습니다. 씽크포비엘에는 외국인 동료가 많아 평소에도 영어로 협업합니다.</li>
 <li><b>개인 서버 운영</b> (2026.05 ~): 여러 서비스를 Docker로 상시 배포하고 Cloudflare Tunnel로 공개합니다. FeatureLab 데모도 이 서버에서 돌아갑니다.</li>
-<li><b>AIOS</b> (2026.06 ~ 07): 부트와 커널 코드를 C와 어셈블리로 작성했습니다. <a href="https://github.com/TmUX-Labs/AIOS">GitHub</a></li>
 </ul></div>
 </section>
 
